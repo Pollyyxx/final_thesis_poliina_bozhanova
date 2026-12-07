@@ -148,10 +148,15 @@
 - Documented the final project scope and evaluation limits in the methodology notes.
 
 
-## One bar trade cost correction
+## Earlier one-bar trade cost calculation (superseded)
 
-- Checked the backtest against the documented execution rule: each positive forecast enters at the next bar open and exits at that bar close.
-- The previous code charged costs only when consecutive predictions changed. Updated it to charge one per side cost at entry and at exit for every positive one bar trade.
+- An earlier version treated each positive forecast as a separate one-bar trade and charged costs at every entry and exit. That calculation was later replaced by the position-change method described below.
 - Recalculated the saved long or cash, indicator ablation, and fold level backtest results from the saved predictions. Predictive model metrics were not refit.
 - Refreshed notebooks 05 to 08 and the result guide. At 1 bp per side, XGBoost net cumulative return is -92.96% for QQQ and -93.74% for SPY; both reach -100% at 5 bp per side. The 0 bp results are unchanged.
 - These are still hypothetical sensitivity results. The cost rates are illustrative, and the five folds have already been reviewed.
+
+
+## Position-change cost revision (current strategy)
+- Updated the backtest so consecutive positive forecasts maintain one long position rather than opening a separate round trip on every bar.
+- Per-side costs are charged on entries, exits, and forced closes at session boundaries or gaps in evaluated predictions.
+- Regenerated full-period, indicator-ablation, and fold-level backtest outputs from saved predictions; predictive model metrics were not refit.

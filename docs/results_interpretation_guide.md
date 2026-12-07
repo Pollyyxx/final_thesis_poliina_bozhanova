@@ -18,4 +18,4 @@ This guide summarizes the main results and where to find them.
 - results/indicator_ablation_deltas.csv: matched comparison of base and indicator features.
 - notebooks/08_results_review.ipynb: combined tables and figures.
 
-Each positive forecast is one trade from the next bar open to its close. Costs are charged per side at both entry and exit. The cost rates are illustrative, not measured broker costs. The five evaluation folds have already been reviewed, so they are not an untouched final test.
+A positive forecast sets a long position for the next bar. Consecutive positive forecasts maintain exposure; a non-positive forecast returns the strategy to cash. Costs are charged on position changes, and any open position is closed at a session boundary or gap in evaluated predictions. The cost rates are illustrative, not measured broker costs. The five evaluation folds have already been reviewed, so they are not an untouched final test.

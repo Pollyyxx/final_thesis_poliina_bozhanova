@@ -10,7 +10,7 @@
 
 ## Forecast and trading alignment
 
-A forecast is formed after the current five minute bar has completed. The target is the next bar's open to close return. A hypothetical long enters at the next bar's open and exits at its close. Features use current and earlier information only. Valid targets do not cross a missing five minute interval or session boundary.
+A forecast is formed after the current five minute bar has completed. The target is the next bar's open-to-close return. A positive forecast sets a long position for that next bar; consecutive positive forecasts maintain the position, while a non-positive forecast returns the strategy to cash. Features use current and earlier information only. Valid targets do not cross a missing five-minute interval or session boundary. The backtest charges costs when exposure changes and closes an open position at a session boundary or a gap in evaluated predictions.
 
 The close to close labels in `01_data_availability_and_exploration.ipynb` are preliminary EDA and are not the final model target. The old single 80/20 majority baseline was removed from that notebook because it duplicated modelling and used the preliminary target. The canonical baseline comparison is in notebook 03; later model notebooks use the open to close target and five expanding chronological folds.
 
@@ -26,13 +26,13 @@ The analysis asks whether short horizon directional signals would merit further 
 
 - The long or cash backtest applies explicit per side scenarios of 0, 1, 2.5, 5 and 10 basis points. These are illustrative assumptions, not estimates of a particular broker or venue.
 - The strategy enters frequently, and the cost scenarios materially change results. No claim of live profitability follows from this historical backtest.
-- Fold robustness treats each fold as a separate portfolio that starts and ends flat. Those fold returns are not compounded to reproduce the continuous test period result.
+- Fold robustness treats each fold as a separate portfolio that starts and ends flat. Any open position is closed at the fold boundary, and fold returns are not compounded to reproduce the continuous test-period result.
 - The saved expanding folds are walk forward evaluation periods, but their results have already been reviewed during model decisions. They are not an untouched post selection test.
 - Cleaned input data files are excluded from Git. Check the provider's licence before sharing data; retain the source files separately for reproducibility.
 
 ## Cost evidence review
 
-The cleaned input files contain `datetime`, OHLCV and a source label. They do not contain bid/ask quotes, NBBO, quote depth, order size, broker route, broker fee schedule or actual fill records. The backtest assumes entry at the next bar open and exit at its close, and charges the selected basis point rate once at entry and once at exit for each positive signal. The 0 bp case is a gross reference; 1, 2.5, 5 and 10 bp per side cases are sensitivity scenarios, not observed costs.
+The cleaned input files contain `datetime`, OHLCV and a source label. They do not contain bid/ask quotes, NBBO, quote depth, order size, broker route, broker fee schedule or actual fill records. The backtest carries long exposure across consecutive positive forecasts, pays the selected per-side cost when exposure changes, and closes open positions at session or prediction-segment boundaries. The 0 bp case is a gross reference; 1, 2.5, 5 and 10 bp per-side cases are sensitivity scenarios, not observed costs.
 
 The official fee rules provide context but do not calibrate those all in scenarios. The SEC FY2026 advisory sets a rate of $20.60 per million dollars for covered sales from 4 April 2026; Section 31 rates can change, and the SEC explains that SROs pay the SEC while broker dealer pass through charges depend on SRO and firm procedures. FINRA guidance says ETFs are covered by its transaction based member fee, with details in its schedule. These charges vary by date and transaction. They do not measure spread or slippage and cannot be applied as one uniform customer cost across the sample from 2022 to 2026. See the [SEC FY2026 fee advisory]( [SEC Section 31 fee explanation]( and [FINRA Trading Activity Fee FAQ](
 

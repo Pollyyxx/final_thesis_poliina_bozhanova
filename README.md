@@ -26,7 +26,7 @@ The project compares these models:
 
 The notebooks clean and explore the data, create features, train and evaluate the models, and test the trading strategy. Model evaluation uses expanding window walk forward folds to keep the time order of the observations.
 
-A forecast is made after a five minute bar has finished. The backtest assumes a trade at the next bar's open and exit at that bar's close. It tests a long or cash strategy and includes estimated transaction costs and slippage.
+A forecast is made after a five minute bar has finished and sets the position for the next bar. Consecutive positive forecasts keep the strategy long; it returns to cash when the forecast is non-positive. Costs are charged on position changes, with any open position closed at a session boundary or gap in evaluated predictions.
 
 ## Evaluation
 

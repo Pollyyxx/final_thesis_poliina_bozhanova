@@ -51,8 +51,9 @@ def backtest_long_or_cash(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Evaluate long-or-cash positions entered at the next bar's open.
 
-    Each positive forecast is a separate trade: enter at the next bar open and
-    exit at that bar close. Per side costs apply to every entry and exit.
+    Positive forecasts set a long target position for the next bar. Consecutive
+    positive forecasts keep the position open; costs apply only when the position
+    changes, with open positions liquidated at session or prediction-segment ends.
     """
     # Check the saved execution prices and timestamps before calculating returns.
     required = {
@@ -109,9 +110,19 @@ def backtest_long_or_cash(
             if not positions.isin([0, 1]).all():
                 raise ValueError(f"{ticker}/{model_name} predictions must be binary")
 
-            # Every positive signal opens and closes one separate bar trade.
-            entry_turnover = positions
-            exit_turnover = positions
+            # Keep long exposure across consecutive positive predictions. A new
+            # segment starts after a missing prediction interval or session break.
+            new_segment = (
+                ticker_data["datetime"].diff().ne(pd.Timedelta(minutes=5))
+                | session_dates.ne(session_dates.shift())
+            )
+            segment_id = new_segment.cumsum()
+            prior_position = positions.groupby(segment_id, sort=False).shift(1, fill_value=0)
+            entry_turnover = positions.gt(prior_position).astype(int)
+            exit_turnover = positions.lt(prior_position).astype(int)
+            segment_end = segment_id.ne(segment_id.shift(-1))
+            forced_exit = segment_end & positions.eq(1)
+            exit_turnover = exit_turnover.where(~forced_exit, 1)
             turnover = entry_turnover + exit_turnover
             gross_strategy_return = positions.to_numpy() * ticker_data["next_return"].to_numpy()
 
@@ -140,7 +151,7 @@ def backtest_long_or_cash(
                     "entry_cost": entry_cost,
                     "exit_cost": exit_cost,
                 })
-                # Apply one fee at entry and one at exit for each positive signal.
+                # Fees follow position changes; a segment-ending long is closed.
                 intervals["net_return"] = (
                     (1 - intervals["entry_cost"])
                     * (1 + intervals["gross_return"])
@@ -162,12 +173,12 @@ def backtest_long_or_cash(
                     "intervals": int(len(intervals)),
                     "active_intervals": int(positions.sum()),
                     "exposure_fraction": float(positions.mean()),
-                    "entries": int(positions.sum()),
-                    "exits": int(positions.sum()),
+                    "entries": int(entry_turnover.sum()),
+                    "exits": int(exit_turnover.sum()),
                     "trade_events": int(turnover.sum()),
                     "one_way_turnover": float(turnover.sum()),
                     "entries_per_session": float(
-                        positions.sum() / session_dates.nunique()
+                        entry_turnover.sum() / session_dates.nunique()
                     ),
                     "cumulative_cost_fraction_uncompounded": float(
                         intervals["entry_cost"].sum() + intervals["exit_cost"].sum()

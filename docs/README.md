@@ -1,11 +1,4 @@
 # Documentation
-
-This folder contains project notes, progress records, and guides to the saved results.
-
-## Project records
-
-- [AI use disclosure](AI_USAGE.md)  
-  Disclosure and interaction log for AI assistance used during coding and technical development.
 # AI Use Disclosure
 
 ## Summary

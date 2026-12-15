@@ -1,14 +1,40 @@
 # Documentation
 
-This folder contains methodology notes, progress records, and guides to the saved results.
+This folder contains project notes, progress records, and guides to the saved results.
 
-- [Results interpretation evidence map](results_interpretation_guide.md): overview of saved prediction, backtest and fold results, with figure references.
+## Project records
 
-- AI_USAGE.md: record of AI assistance for the current code review.
-AI tools were used to assist with coding and technical development for this project, including **Python code generation and modification, data preprocessing, feature engineering, implementation of machine learning models (Logistic Regression, XGBoost and LSTM), chronological cross-validation, backtesting logic, transaction-cost calculations, performance evaluation and debugging**.
+- [Results interpretation evidence map](results_interpretation_evidence_map.md)  
+  Overview of saved prediction, backtest, and fold results, with figure references.
 
-AI-generated suggestions were **reviewed, tested and modified by the researcher** before being incorporated into the project. The researcher executed the code, examined the outputs, investigated errors and made adjustments where necessary to ensure that the implementation was consistent with the research methodology. Final decisions regarding data preparation, model selection, methodology, interpretation of results and conclusions remained the responsibility of the researcher.
+- [AI use disclosure](AI_USAGE.md)  
+  Disclosure and interaction log for AI assistance used during coding and technical development.
+# AI Use Disclosure
 
-**AI tool and model:** ChatGPT (OpenAI), GPT-6.
-**Period of use:** September–December [2026]
-**Conversation links:** https://chatgpt.com/share/6b21c80a-8454-83eb-9dc5-0a0e862988b9
+## Summary
+
+AI tools were used to assist with coding and technical development for this project from September to December 2026.
+
+## Areas of assistance
+
+AI assistance included code generation and modification related to:
+
+- Data preprocessing and feature engineering
+- Logistic Regression, XGBoost, and LSTM implementation
+- Chronological cross-validation
+- Backtesting and transaction-cost calculations
+- Performance evaluation and debugging
+
+## Review and responsibility
+
+AI generated suggestions were reviewed, tested, and modified before being incorporated into the project. The researcher examined the code outputs and errors, made adjustments where needed, and retained responsibility for the project’s methodology, interpretation, and conclusions.
+
+## AI tool and conversation
+
+- **Tool and model:** ChatGPT (OpenAI), GPT-6
+- **Period of use:** September–December 2026
+- **Conversation:** https://chatgpt.com/share/6b21c80a-8454-83eb-9dc5-0a0e862988b9
+
+## Interaction log
+
+The interaction log records the coding instructions and follow-up refinements, AI contributions, affected files or functions, changes made by the researcher, and checks performed.

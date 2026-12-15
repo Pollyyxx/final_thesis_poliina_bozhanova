@@ -4,9 +4,6 @@ This folder contains project notes, progress records, and guides to the saved re
 
 ## Project records
 
-- [Results interpretation evidence map](results_interpretation_evidence_map.md)  
-  Overview of saved prediction, backtest, and fold results, with figure references.
-
 - [AI use disclosure](AI_USAGE.md)  
   Disclosure and interaction log for AI assistance used during coding and technical development.
 # AI Use Disclosure
